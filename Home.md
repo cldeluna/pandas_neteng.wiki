@@ -16,11 +16,15 @@ For this script you only need the pandas module installed.  I've taken some shor
 
 `pip install pandas`
 
+If you have cloned the full repository and set up the required virtual environment you should be good to go.
+
 The current script works on static data but its set up to easily replace the static data functions with real time data gathering.
 * From the legacy NX-OS environment the output of the *show mac address-table* command form an NX-OS device
 * From ACI the REST JSON response to GET https://{{URL}}/api/node/class/fvCEp.json
 
-This NX-OS show command output is loaded and then manipulated (parsed) to extract vlan and MAC data (the NX-OS parsing grabs a few more values).  The data is manipulated to form a list of lists for each entry in the mac table.  In this data structure it is easy to iterate through each item representing a MAC address and its characteristics and apply logic.  
+The "load" functions in the script which load the static data can be converted to functions which load data from a text file (the file you created and saved when you ran the show mac address-table command on your NX-OS devices) and perform a real time query on the APCI via REST.
+
+However you get it, the NX-OS show command output is loaded and then manipulated (parsed) to extract vlan and MAC data (the NX-OS parsing grabs a few more values).  The data is manipulated to form a list of lists for each entry in the mac table.  In this data structure it is easy to iterate through each item representing a MAC address and its characteristics and apply logic.  
 
 For this exercise, we are working to answer the question: "Is this NX-OS mac in the ACI mac list?" 
 
