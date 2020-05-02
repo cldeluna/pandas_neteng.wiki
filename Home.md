@@ -118,7 +118,7 @@ _**Which MACs are missing?**_
 notfound_df = df_merged.loc[df_merged['Exist'] != 'both']
 ```
 
-
+```
 22 ALL MAC(s) MISSING: 
     0_x  1_x               2        3 normalized_mac                0_y       1_y       Exist
 0     *   98  0008.e3ff.fd8c  dynamic   0008e3fffd8c                NaN       NaN   left_only
