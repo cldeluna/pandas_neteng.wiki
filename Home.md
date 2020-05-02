@@ -111,7 +111,7 @@ found_df = df_merged.loc[df_merged['Exist'] == 'both']
 Found 1 MAC(s): 
   0_x  1_x               2        3 normalized_mac                0_y       1_y Exist
 8   *  700  0050.5680.6564  dynamic   005056806564  00:50:56:80:65:64  vlan-700  both
-
+```
 
 _**Which MACs are missing?**_
 ```
@@ -119,7 +119,7 @@ notfound_df = df_merged.loc[df_merged['Exist'] != 'both']
 ```
 
 
-22 MAC(s) MISSING: 
+22 ALL MAC(s) MISSING: 
     0_x  1_x               2        3 normalized_mac                0_y       1_y       Exist
 0     *   98  0008.e3ff.fd8c  dynamic   0008e3fffd8c                NaN       NaN   left_only
 1     *  704  0008.e3ff.fd8c  dynamic   0008e3fffd8c                NaN       NaN   left_only
@@ -144,10 +144,41 @@ notfound_df = df_merged.loc[df_merged['Exist'] != 'both']
 21  NaN  NaN             NaN      NaN   425dbcc40000  42:5D:BC:C4:00:00  vlan-125  right_only
 22  NaN  NaN             NaN      NaN   425dbcc40000  42:5D:BC:C4:00:00  vlan-127  right_only
 
+```
+Really we just care about the NX-OS MACs that are not in ACI.
+
+```
+nxosnotfound_df = df_merged.loc[df_merged['Exist'] == 'left_only']
+```
+
+```
+18 NXOS MAC(s) MISSING from ACI: 
+   0_x  1_x               2        3 normalized_mac  0_y  1_y      Exist
+0    *   98  0008.e3ff.fd8c  dynamic   0008e3fffd8c  NaN  NaN  left_only
+1    *  704  0008.e3ff.fd8c  dynamic   0008e3fffd8c  NaN  NaN  left_only
+2    *  699  0008.e3ff.fd8c  dynamic   0008e3fffd8c  NaN  NaN  left_only
+3    *   98  0050.5684.5b01  dynamic   005056845b01  NaN  NaN  left_only
+4    *   99  0000.0000.0100  dynamic   000000000100  NaN  NaN  left_only
+5    *  750  a025.b5f2.5000  dynamic   a025b5f25000  NaN  NaN  left_only
+6    *  750  a025.b5f2.5004  dynamic   a025b5f25004  NaN  NaN  left_only
+7    *  700  0050.5680.5f61  dynamic   005056805f61  NaN  NaN  left_only
+9    *  700  0050.5684.5f2f  dynamic   005056845f2f  NaN  NaN  left_only
+10   *  700  0050.5684.cca7  dynamic   00505684cca7  NaN  NaN  left_only
+11   *  700  0050.5684.d66e  dynamic   00505684d66e  NaN  NaN  left_only
+12   *  700  80e0.1d37.1e18  dynamic   80e01d371e18  NaN  NaN  left_only
+13   *  700  80e0.1d37.1e1e  dynamic   80e01d371e1e  NaN  NaN  left_only
+14   +  700  80e0.1d37.2b7c  dynamic   80e01d372b7c  NaN  NaN  left_only
+15   *  700  80e0.1d37.2b82  dynamic   80e01d372b82  NaN  NaN  left_only
+16   +  700  e4aa.5dac.81f6  dynamic   e4aa5dac81f6  NaN  NaN  left_only
+17   *  700  e4aa.5dac.81f7  dynamic   e4aa5dac81f7  NaN  NaN  left_only
+18   *  699  02a0.98d3.71f5  dynamic   02a098d371f5  NaN  NaN  left_only
+
 
 ============== SUMMARY ============== 
 Of 23 Total MACs both legacy and ACI: 
         - FOUND         1 
         - MISSING       22 
+
+
 
 ```
