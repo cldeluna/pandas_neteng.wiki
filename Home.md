@@ -145,7 +145,7 @@ notfound_df = df_merged.loc[df_merged['Exist'] != 'both']
 22  NaN  NaN             NaN      NaN   425dbcc40000  42:5D:BC:C4:00:00  vlan-127  right_only
 
 ```
-Really we just care about the NX-OS MACs that are not in ACI.
+**_Really we just care about the NX-OS MACs that are not in ACI._**
 
 ```
 nxosnotfound_df = df_merged.loc[df_merged['Exist'] == 'left_only']
@@ -176,8 +176,10 @@ nxosnotfound_df = df_merged.loc[df_merged['Exist'] == 'left_only']
 
 ============== SUMMARY ============== 
 Of 23 Total MACs both legacy and ACI: 
-        - FOUND         1 
-        - MISSING       22 
+        - NX-OS FOUND IN ACI            1 
+        - TOTAL MACs MISSING            22
+        - NX-OS MISSING FROM ACI        18 
+
 
 
 
