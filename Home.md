@@ -12,7 +12,7 @@ The script will:
 
 ## Overview of simple_mac_compare.py script
 
-For this script you only need the pandas module installed.  I've taken some shortcuts to illustrate the comparison aspect of this.  In production scripts like this one, you will use various other Python modules (TextFSM, requests, nornir, netmiko, and others) to get the data to compare. Here I wanted to focus on the comparison aspects here with a minimal virtual environment (Python and Pandas).
+For this script you only need the pandas module installed.  I've taken some shortcuts to illustrate the comparison aspect of this.  In production scripts like this one, you will use various other Python modules (TextFSM, requests, nornir, netmiko, and others) to get the data to compare. Here I wanted to focus on the comparison aspects with a minimal virtual environment (Python and Pandas).
 
 `pip install pandas`
 
