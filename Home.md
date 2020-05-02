@@ -1,11 +1,16 @@
 # Welcome to the pandas_neteng wiki!
 
-For the full write up on the repository please see "[Pandas for Network Engineers (Who doesn’t love Pandas?)](https://gratuitous-arp.net/pandas-for-network-engineers-who-doesnt-love-pandas/)"
+For the full write up on this repository please see "[Pandas for Network Engineers (Who doesn’t love Pandas?)](https://gratuitous-arp.net/pandas-for-network-engineers-who-doesnt-love-pandas/)"
 
+The write up below provides an overview of one of the scripts in the repository which uses Pandas to compare MAC Address Tables.  The specific scenario illustrated below is a Data Center migration from a traditional NX-OS environment into Cisco ACI.   The script will take 
+- show command output from a Cisco NX-OS switch and 
+- the results of a REST call to the APIC, 
+- parse and normalize that data, and 
+- use Pandas to quickly compare so we can easily determine if all of our Macs (servers) from the NX-OS environment are now on the ACI fabric. 
 
 ## Overview of simple_mac_compare.py script
 
-For this script you only need the pandas module installed.  I've taken some shortcuts to illustrate the comparison aspect of this.  In production scripts like this one, I use various other Python modules (TextFSM, requests, nornir, netmiko, and others) but I wanted to focus on the comparison aspects here with a minimal virtual environment (Python and Pandas).
+For this script you only need the pandas module installed.  I've taken some shortcuts to illustrate the comparison aspect of this.  In production scripts like this one, you will use various other Python modules (TextFSM, requests, nornir, netmiko, and others) to get the data to compare. Here I wanted to focus on the comparison aspects here with a minimal virtual environment (Python and Pandas).
 
 `pip install pandas`
 
