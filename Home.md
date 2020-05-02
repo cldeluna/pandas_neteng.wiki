@@ -2,8 +2,9 @@
 
 For the full write up on this repository please see "[Pandas for Network Engineers (Who doesn’t love Pandas?)](https://gratuitous-arp.net/pandas-for-network-engineers-who-doesnt-love-pandas/)"
 
-The write up below provides an overview of one of the scripts in the repository which uses Pandas to compare MAC Address Tables.  The specific scenario illustrated below is a Data Center migration from a traditional NX-OS environment into Cisco ACI.   The script will take 
-- show command output from a Cisco NX-OS switch and 
+The write up below provides an overview of one of the scripts in the repository (_simple_mac_compare.py_) which uses Pandas to compare MAC Address Tables.  The specific scenario illustrated below is a Data Center migration from a traditional NX-OS environment into Cisco ACI.   
+The script will 
+- take show command output from a Cisco NX-OS switch and 
 - the results of a REST call to the APIC, 
 - parse and normalize that data, and 
 - use Pandas to quickly compare so we can easily determine if all of our Macs (servers) from the NX-OS environment are now on the ACI fabric. 
