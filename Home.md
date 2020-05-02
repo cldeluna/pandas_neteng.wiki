@@ -10,7 +10,7 @@ The script will:
 - parse and normalize that data, and 
 - use Pandas to quickly compare so we can easily determine if all of our Macs (servers) from the NX-OS environment are now on the ACI fabric. 
 
-** !! ** Stay tuned for an enhanced and simplified version of this using [pyATS Genie](https://pubhub.devnetcloud.com/media/genie-feature-browser/docs/#/)!
+**_¡Aviso!_** _Stay tuned for an enhanced and simplified version of this using [pyATS Genie](https://pubhub.devnetcloud.com/media/genie-feature-browser/docs/#/)!_
 
 ## Overview of simple_mac_compare.py script
 
