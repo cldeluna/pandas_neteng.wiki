@@ -6,26 +6,31 @@ For this script you only need the pandas module installed.  I've taken some shor
 
 `pip install pandas`
 
-The script today works on static data but its set up to easily replace the static data functions with real time data gathering.
-* From the legacy environment the output of the *show mac address-table* command form an NX-OS device
+The current script works on static data but its set up to easily replace the static data functions with real time data gathering.
+* From the legacy NX-OS environment the output of the *show mac address-table* command form an NX-OS device
 * From ACI the REST JSON response to GET https://{{URL}}/api/node/class/fvCEp.json
 
-This static data is loaded and then manipulated to extract vlan and MAC (the NX-OS parsing grabs a few more values).  The data is manipulated to form a list of lists for each entry in the mac table.  In this data structure it is easy to iterate through the items and apply logic (is this nx-os mac in the aci mac list, etc.) however it is also very easy to make a Pandas data frame from this data structure.
+This NX-OS show command output is loaded and then manipulated (parsed) to extract vlan and MAC data (the NX-OS parsing grabs a few more values).  The data is manipulated to form a list of lists for each entry in the mac table.  In this data structure it is easy to iterate through each item representing a MAC address and its characteristics and apply logic.  
 
-Once we have data frames from each set of data, we add to each data frame a new column of normalized MACs so we can do comparisons.  The normalize_mac function takes in a MAC address in any format and strips out any punctuation, returning just the numbers and letters in lower case.
+For this exercise, we are working to answer the question: "Is this NX-OS mac in the ACI mac list?" 
 
+With Python it is a simple matter to write a bit of logic to check each NX-OS MAC is in the ACI list.
+
+However, it is also very easy to make a Pandas data frames from each list.
+
+Once we have data frames from each set of data, we add to each data frame a new column of normalized MACs so we can do comparisons.  The normalize_mac function takes in a MAC address in any format and strips out any punctuation, returning just the numbers and letters in lower case.  Tip: In a production environment I would use the netaddr module for this task but for this exercise we are working with a minimalist environment (Python and Pandas) hence this "string substitution" approach.
 
 ```
 def normalize_mac(mac):
     """
-    Given a Mac, strip periods, colons, or dashes form string and return result in lower case
+    Given a Mac, strip periods, colons, or dashes from the string and return result in lower case
     :param mac:
     :return:
     """
     return re.sub(r'(\.|:|\-)', '', mac).lower()
 ```
 
-Now each data frame has a column titled 'normalized_mac' with MACs in the same format.  
+Now each data frame has a column titled 'normalized_mac' with MACs in the same format which can be used for comparison.  
 
 ```
 NXOS Data Frame: 
@@ -59,13 +64,13 @@ ACI Data Frame:
 4  00:50:56:80:65:64  vlan-700   005056806564
 ```
 
-This approach lets us leverage the Pandas merge method so that we can easily merge the two data frames and determine what the difference are.
+This approach lets us leverage the Pandas **merge** method so that we can easily merge the two data frames and determine what the difference are and where they came from.
 
 The merged data frame below shows the combined data frame along with where the data came from in the "Exist" column.  Now it is very easy to tell which Macs originated in the NXOS data and which are in ACI and which are in both!  This can be done in one command!
 
 `    df_merged = pd.merge(df, df_aci, on='normalized_mac', how='outer', indicator='Exist')`
 
-We build a new data frame called "df_merged".  The first argument is the "left" data frame (df) with the NX-OS data and the second argument (df_aci) is the "right" data frame with the ACI data.  We are merging on the 'normalized_mac' column and essentially doing an outer join for those familiar with databases using the 'normalized_mac' column as keys.  As if this was not good enough, the "indicator" parameter will add a column to the new resulting data frame telling us where the data came from (and if data was found in both data sets).
+We build a new data frame called "df_merged".  The first argument is the "left" data frame (df) with the NX-OS data and the second argument (df_aci) is the "right" data frame with the ACI data.  We are merging on the 'normalized_mac' column and essentially doing an outer join for those familiar with databases using the 'normalized_mac' column as keys.  As if this was not good enough, the "indicator='Exists'" parameter will add a column (Exists) to the new resulting data frame telling us where the data came from (and if data was found in both data sets).   In this small data frame its very easy to see that only one NX-OS MAC is on ACI.  
 
 ```
 NX-OS and ACI MERGED Data Frame: 
@@ -95,12 +100,23 @@ NX-OS and ACI MERGED Data Frame:
 22  NaN  NaN             NaN      NaN   425dbcc40000  42:5D:BC:C4:00:00  vlan-127  right_only
 ```
 
-Its very easy to query the data frame now:
+With more data it will be easier to query the data frame for just the information we need.   
+**_How many of my legacy MACs from my NX-OS switch are now on ACI?_**
+
+```
+found_df = df_merged.loc[df_merged['Exist'] == 'both']
+```
 
 ```
 Found 1 MAC(s): 
   0_x  1_x               2        3 normalized_mac                0_y       1_y Exist
 8   *  700  0050.5680.6564  dynamic   005056806564  00:50:56:80:65:64  vlan-700  both
+
+
+_**Which MACs are missing?**_
+```
+notfound_df = df_merged.loc[df_merged['Exist'] != 'both']
+```
 
 
 22 MAC(s) MISSING: 
