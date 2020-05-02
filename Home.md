@@ -77,9 +77,9 @@ This approach lets us leverage the Pandas **merge** method so that we can easily
 
 The merged data frame below shows the combined data frame along with where the data came from in the "Exist" column.  Now it is very easy to tell which Macs originated in the NXOS data and which are in ACI and which are in both!  This can be done in one command!
 
-`    df_merged = pd.merge(df, df_aci, on='normalized_mac', how='outer', indicator='Exist')`
+`    df_merged = pd.merge(df_nxos, df_aci, on='normalized_mac', how='outer', indicator='Exist')`
 
-We build a new data frame called "df_merged".  The first argument is the "left" data frame (df) with the NX-OS data and the second argument (df_aci) is the "right" data frame with the ACI data.  We are merging on the 'normalized_mac' column and essentially doing an outer join for those familiar with databases using the 'normalized_mac' column as keys.  As if this was not good enough, the "indicator='Exists'" parameter will add a column (Exists) to the new resulting data frame telling us where the data came from (and if data was found in both data sets).   In this small data frame its very easy to see that only one NX-OS MAC is on ACI.  
+We build a new data frame called "df_merged".  The first argument is the "left" data frame (df_nxos) with the NX-OS data and the second argument (df_aci) is the "right" data frame with the ACI data.  We are merging on the 'normalized_mac' column and essentially doing an outer join for those familiar with databases using the 'normalized_mac' column as keys.  As if this was not good enough, the "indicator='Exists'" parameter will add a column (Exists) to the new resulting data frame telling us where the data came from (and if data was found in both data sets).   In this small data frame its very easy to see that only one NX-OS MAC is on ACI.  
 
 ```
 NX-OS and ACI MERGED Data Frame: 
